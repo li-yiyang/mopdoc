@@ -1,0 +1,18 @@
+#+title: MOPDoc
+#+subtitle: Documentation string for MOP (closer-mop)
+#+author: 凉凉
+* About
+This will add documentation to MOP ([[https://github.com/pcostanza/closer-mop/][c2mop]]).
+The document is extracted from LispWorks's [[https://www.lispworks.com/documentation/lw80/MOP/mop/dictionary.html][documentation]].
+
+Not well tested, but should be workable.
+
+* Usage
+Just load the package:
+
+#+begin_src lisp
+(ql:quickload :mopdoc)
+#+end_src
+
+and then use =documentation= or SLIME/SLY to inspect the
+documentation of MOP API. 
