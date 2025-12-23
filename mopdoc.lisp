@@ -231,22 +231,26 @@ The value returned is a newly allocated instance of class.
 
 Before allocating the new instance, class-finalized-p is called to see
 if class has been finalized. If it has not been finalized,
-finalize-inheritance is called before the new instance is allocated."
-  (((class standard-class) &rest initargs)
-   "This method allocates storage in the instance for each slot with
+finalize-inheritance is called before the new instance is allocated.
+
+Methods:
+(standard-class &rest initargs)
+This method allocates storage in the instance for each slot with
 allocation :instance. These slots are unbound. Slots with any other
-allocation are ignored by this method (no error is signaled).")
-  (((class funcallable-standard-class) &rest initargs)
-   "This method allocates storage in the instance for each slot with
+allocation are ignored by this method (no error is signaled).
+
+(funcallable-standard-class &rest initargs)
+This method allocates storage in the instance for each slot with
 allocation :instance. These slots are unbound. Slots with any other
 allocation are ignored by this method (no error is signaled).
 
 The funcallable instance function of the instance is undefined---the
 results are undefined if the instance is applied to arguments before
 set-funcallable-instance-function has been used to set the funcallable
-instance function.")
-  (((class built-in-class) &rest initargs)
-   "This method signals an error."))
+instance function.
+
+(built-in-class &rest initargs)
+This method signals an error.")
 
 (def-generic-doc compute-applicable-methods
   "Determines the method applicability of a generic function given a
@@ -638,13 +642,16 @@ Parameters:
   canonicalized slot specification).
 
 Return Values:
-The value returned is a subclass of the class direct-slot-definition."
-  (((class standard-class) &rest initargs)
-   "This method returns the class standard-direct-slot-definition. This
+The value returned is a subclass of the class direct-slot-definition.
+
+Methods:
+(standard-class &rest initargs)
+This method returns the class standard-direct-slot-definition. This
+method can be overridden.
+
+(funcallable-standard-class &rest initargs)
+This method returns the class standard-direct-slot-definition. This
 method can be overridden.")
-  (((class funcallable-standard-class) &rest initargs)
-   "This method returns the class standard-direct-slot-definition. This
-method can be overridden."))
 
 (def-generic-doc effective-slot-definition-class
   "This generic function is called by compute-effective-slot-definition
@@ -657,13 +664,16 @@ Parameters:
   passed to make-instance.
 
 Return Values:
-The value returned is a subclass of the class effective-slot-definition."
-  (((class standard-class) &rest initargs)
-   "This method returns the class standard-effective-slot-definition.
+The value returned is a subclass of the class effective-slot-definition.
+
+Methods:
+(standard-class &rest initargs)
+This method returns the class standard-effective-slot-definition.
+This method can be overridden.
+
+(funcallable-standard-class &rest initargs)
+This method returns the class standard-effective-slot-definition.
 This method can be overridden.")
-  (((class funcallable-standard-class) &rest initargs)
-   "This method returns the class standard-effective-slot-definition.
-This method can be overridden."))
 
 (def-doc ensure-class
   "Define or redefine a class with the specified name, and can be
@@ -983,18 +993,20 @@ Parameters:
   values.
 
 Return Values:
-The result is a newly allocated and initialized instance of class."
-  (((class symbol) &rest initargs)
-   "This method simply invokes make-instance recursively on the
-arguments (find-class class) and initargs.")
-  (((class standard-class) &rest initargs)
-   "This method implements the behavior of make-instance described in
+The result is a newly allocated and initialized instance of class.
+(symbol &rest initargs)
+This method simply invokes make-instance recursively on the
+arguments (find-class class) and initargs.
+
+(standard-class &rest initargs)
+This method implements the behavior of make-instance described in
+the CLOS specification section named \"Object Creation and
+Initialization.\"
+
+(funcallable-standard-class &rest initargs)
+This method implements the behavior of make-instance described in
 the CLOS specification section named \"Object Creation and
 Initialization.\"")
-  (((class funcallable-standard-class) &rest initargs)
-   "This method implements the behavior of make-instance described in
-the CLOS specification section named \"Object Creation and
-Initialization.\""))
 
 (def-generic-doc make-method-lambda
   "This generic function is called to produce a lambda expression
@@ -1067,13 +1079,16 @@ The value returned is a class metaobject.
 
 The initargs argument must be the same as will be passed to
 make-instance to create the reader method, and must include
-:slot-definition."
-  (((class standard-class) (direct-slot standard-direct-slot-definition) &rest initargs)
-   "This method returns the class standard-reader-method. This method
+:slot-definition.
+
+Methods:
+(standard-class standard-direct-slot-definition &rest initargs)
+This method returns the class standard-reader-method. This method
+can be overridden.
+
+(funcallable-standard-class standard-direct-slot-definition &rest initargs)
+This method returns the class standard-reader-method. This method
 can be overridden.")
-  (((class funcallable-standard-class) (direct-slot standard-direct-slot-definition) &rest initargs)
-   "This method returns the class standard-reader-method. This method
-can be overridden."))
 
 (def-generic-doc remove-dependent
   "This generic function removes dependent from the dependents of
